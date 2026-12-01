@@ -17,9 +17,7 @@ import { reprocessPhoto } from "../ingest/reprocess";
 // set at boot.
 const WATCH_DIR = path.resolve(process.env.SEARCHIT_WATCH_DIR ?? "");
 const PREVIEW_DIR = path.resolve(process.env.SEARCHIT_PREVIEW_DIR ?? "");
-const FACE_THUMBNAIL_DIR = path.resolve(
-  process.env.SEARCHIT_FACE_THUMBNAIL_DIR ?? "",
-);
+const FACE_THUMBNAIL_DIR = path.resolve(process.env.SEARCHIT_FACE_THUMBNAIL_DIR ?? "");
 
 function slugify(name: string): string {
   return (
@@ -161,11 +159,11 @@ export const eventsRoutes = new Elysia({ prefix: "/events" })
         .where(and(eq(photos.eventId, updated.id), isNotNull(photos.previewPath)));
 
       for (const candidate of candidates) {
-        enqueue(() =>
-          reprocessPhoto(candidate.id, PREVIEW_DIR, FACE_THUMBNAIL_DIR),
-        ).catch((error: unknown) => {
-          console.error(`[event-category-change] failed for photo ${candidate.id}:`, error);
-        });
+        enqueue(() => reprocessPhoto(candidate.id, PREVIEW_DIR, FACE_THUMBNAIL_DIR)).catch(
+          (error: unknown) => {
+            console.error(`[event-category-change] failed for photo ${candidate.id}:`, error);
+          },
+        );
       }
 
       return {

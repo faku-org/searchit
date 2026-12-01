@@ -23,9 +23,7 @@ export function reprocessPhoto(
   previewDir: string,
   faceThumbnailDir: string,
 ): Promise<void> {
-  return runExclusive(photoId, () =>
-    reprocessPhotoInternal(photoId, previewDir, faceThumbnailDir),
-  );
+  return runExclusive(photoId, () => reprocessPhotoInternal(photoId, previewDir, faceThumbnailDir));
 }
 
 async function reprocessPhotoInternal(
@@ -60,11 +58,7 @@ async function reprocessPhotoInternal(
 
     let previewPath = photo.previewPath;
     if (!previewPath) {
-      const preview = await generatePreview(
-        photo.originalPath,
-        previewDir,
-        photo.id,
-      );
+      const preview = await generatePreview(photo.originalPath, previewDir, photo.id);
       previewPath = preview.previewPath;
       await db
         .update(photos)

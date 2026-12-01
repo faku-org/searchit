@@ -31,9 +31,7 @@ async function loadIdentityDetails(ids?: string[]): Promise<IdentityDetailRow[]>
     .select({
       id: identities.id,
       displayName: identities.displayName,
-      photoCount: sql<number>`count(distinct ${faceEmbeddings.photoId})`.mapWith(
-        Number,
-      ),
+      photoCount: sql<number>`count(distinct ${faceEmbeddings.photoId})`.mapWith(Number),
       representativeFaceId: sql<string>`min(${faceEmbeddings.id}::text)`,
     })
     .from(identities)
@@ -47,9 +45,7 @@ function toIdentitySummary(row: IdentityDetailRow): IdentitySummary {
     id: row.id,
     displayName: row.displayName,
     photoCount: row.photoCount,
-    thumbnailUrl: row.representativeFaceId
-      ? `/faces/${row.representativeFaceId}/thumbnail`
-      : null,
+    thumbnailUrl: row.representativeFaceId ? `/faces/${row.representativeFaceId}/thumbnail` : null,
   };
 }
 
@@ -60,9 +56,7 @@ async function rankIdentitiesByFace(
   const nearestFaces = await db
     .select({
       identityId: faceEmbeddings.identityId,
-      distance: cosineDistance(faceEmbeddings.embedding, embedding).mapWith(
-        Number,
-      ),
+      distance: cosineDistance(faceEmbeddings.embedding, embedding).mapWith(Number),
     })
     .from(faceEmbeddings)
     .where(isNotNull(faceEmbeddings.identityId))
@@ -87,10 +81,7 @@ async function rankIdentitiesByFace(
 async function saveUploadToTemp(file: File): Promise<string> {
   await mkdir(TEMP_MATCH_DIR, { recursive: true });
   const extension = file.type === "image/png" ? "png" : "jpg";
-  const tempPath = path.join(
-    TEMP_MATCH_DIR,
-    `${crypto.randomUUID()}.${extension}`,
-  );
+  const tempPath = path.join(TEMP_MATCH_DIR, `${crypto.randomUUID()}.${extension}`);
   await Bun.write(tempPath, file);
   return tempPath;
 }
@@ -98,9 +89,7 @@ async function saveUploadToTemp(file: File): Promise<string> {
 export const identitiesRoutes = new Elysia({ prefix: "/identities" })
   .get("/", async (): Promise<IdentitySummary[]> => {
     const rows = await loadIdentityDetails();
-    return rows
-      .sort((a, b) => b.photoCount - a.photoCount)
-      .map(toIdentitySummary);
+    return rows.sort((a, b) => b.photoCount - a.photoCount).map(toIdentitySummary);
   })
   .post(
     "/match-face",
@@ -113,15 +102,11 @@ export const identitiesRoutes = new Elysia({ prefix: "/identities" })
           return { error: "No face detected in that photo" };
         }
 
-        const [bestFace] = [...faces].sort(
-          (a, b) => b.confidence - a.confidence,
-        );
+        const [bestFace] = [...faces].sort((a, b) => b.confidence - a.confidence);
         const ranked = await rankIdentitiesByFace(bestFace!.embedding);
         if (ranked.length === 0) return { candidates: [] };
 
-        const details = await loadIdentityDetails(
-          ranked.map((r) => r.identityId),
-        );
+        const details = await loadIdentityDetails(ranked.map((r) => r.identityId));
         const detailsById = new Map(details.map((row) => [row.id, row]));
 
         const candidates: FaceMatchCandidate[] = ranked
@@ -166,10 +151,7 @@ export const identitiesRoutes = new Elysia({ prefix: "/identities" })
         .from(photos)
         .innerJoin(
           faceEmbeddings,
-          and(
-            eq(faceEmbeddings.photoId, photos.id),
-            eq(faceEmbeddings.identityId, params.id),
-          ),
+          and(eq(faceEmbeddings.photoId, photos.id), eq(faceEmbeddings.identityId, params.id)),
         );
 
       // A person can have more than one matched face in the same photo, which
@@ -177,23 +159,19 @@ export const identitiesRoutes = new Elysia({ prefix: "/identities" })
       const uniqueByPhotoId = [...new Map(rows.map((row) => [row.id, row])).values()];
 
       return uniqueByPhotoId
-        .sort(
-          (a, b) => (b.takenAt?.getTime() ?? 0) - (a.takenAt?.getTime() ?? 0),
-        )
-        .map(
-          (row): PhotoSummary => ({
-            id: row.id,
-            eventId: row.eventId,
-            filename: row.filename,
-            takenAt: row.takenAt ? row.takenAt.toISOString() : null,
-            gpsLat: row.gpsLat,
-            gpsLon: row.gpsLon,
-            status: row.status,
-            customId: row.customId,
-            width: row.width,
-            height: row.height,
-          }),
-        );
+        .sort((a, b) => (b.takenAt?.getTime() ?? 0) - (a.takenAt?.getTime() ?? 0))
+        .map((row): PhotoSummary => ({
+          id: row.id,
+          eventId: row.eventId,
+          filename: row.filename,
+          takenAt: row.takenAt ? row.takenAt.toISOString() : null,
+          gpsLat: row.gpsLat,
+          gpsLon: row.gpsLon,
+          status: row.status,
+          customId: row.customId,
+          width: row.width,
+          height: row.height,
+        }));
     },
     { params: t.Object({ id: t.String() }) },
   )

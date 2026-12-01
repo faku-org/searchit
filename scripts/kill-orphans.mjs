@@ -39,7 +39,10 @@ function findPidsOnPort(port) {
   const out = Bun.spawnSync({
     cmd: ["lsof", "-ti", `tcp:${port}`],
   }).stdout.toString();
-  return out.split("\n").map((line) => line.trim()).filter(Boolean);
+  return out
+    .split("\n")
+    .map((line) => line.trim())
+    .filter(Boolean);
 }
 
 for (const port of ports) {

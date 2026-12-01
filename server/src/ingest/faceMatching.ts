@@ -5,9 +5,7 @@ import { faceEmbeddings, identities } from "../db/schema";
 // Cosine-distance cutoff for "same person as an existing identity" vs. "new
 // identity". Needs tuning against real ArcFace embeddings once face
 // recognition runs for real -- see inference/README.md.
-const FACE_MATCH_MAX_DISTANCE = Number(
-  process.env.FACE_MATCH_MAX_DISTANCE ?? "0.6",
-);
+const FACE_MATCH_MAX_DISTANCE = Number(process.env.FACE_MATCH_MAX_DISTANCE ?? "0.6");
 
 /**
  * Finds the nearest already-identified face across the whole archive (no event
@@ -21,9 +19,7 @@ export async function resolveIdentityForEmbedding(
   const [nearest] = await db
     .select({
       identityId: faceEmbeddings.identityId,
-      distance: cosineDistance(faceEmbeddings.embedding, embedding).mapWith(
-        Number,
-      ),
+      distance: cosineDistance(faceEmbeddings.embedding, embedding).mapWith(Number),
     })
     .from(faceEmbeddings)
     .where(isNotNull(faceEmbeddings.identityId))

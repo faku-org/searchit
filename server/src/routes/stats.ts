@@ -12,9 +12,7 @@ import { getIngestConcurrency, getQueueStats } from "../ingest/queue";
 // again here (same convention as routes/photos.ts).
 const WATCH_DIR = path.resolve(process.env.SEARCHIT_WATCH_DIR ?? "");
 const PREVIEW_DIR = path.resolve(process.env.SEARCHIT_PREVIEW_DIR ?? "");
-const FACE_THUMBNAIL_DIR = path.resolve(
-  process.env.SEARCHIT_FACE_THUMBNAIL_DIR ?? "",
-);
+const FACE_THUMBNAIL_DIR = path.resolve(process.env.SEARCHIT_FACE_THUMBNAIL_DIR ?? "");
 // Unlike the other three, DB_DIR is only meaningful for the embedded PGlite
 // backend -- an external Postgres (DATABASE_URL set) has no local directory.
 const DB_DIR = process.env.DATABASE_URL
@@ -31,9 +29,7 @@ export const statsRoutes = new Elysia()
       .from(photos)
       .groupBy(photos.status);
 
-    const countByStatus = Object.fromEntries(
-      rows.map((row) => [row.status, row.count]),
-    );
+    const countByStatus = Object.fromEntries(rows.map((row) => [row.status, row.count]));
     const queue = getQueueStats();
 
     return {

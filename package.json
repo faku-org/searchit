@@ -1,9 +1,12 @@
 {
   "name": "searchit",
   "private": true,
-  "version": "0.4.0",
+  "version": "0.4.1",
   "type": "module",
-  "workspaces": ["server", "packages/*"],
+  "workspaces": [
+    "server",
+    "packages/*"
+  ],
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
@@ -20,7 +23,11 @@
     "bundle:server": "bun scripts/bundle-server.mjs && bun scripts/fetch-bun-sidecar.mjs",
     "bundle:inference": "bun scripts/bundle-inference.mjs",
     "db:generate": "bun run --cwd server db:generate",
-    "db:migrate": "bun run --cwd server db:migrate"
+    "db:migrate": "bun run --cwd server db:migrate",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "test": "bun test --pass-with-no-tests",
+    "check": "bun run typecheck && bun run lint && bun run format:check && bun run test"
   },
   "dependencies": {
     "@fontsource/ibm-plex-sans": "^5.2.8",
@@ -48,6 +55,7 @@
     "@types/react": "^19.1.8",
     "@types/react-dom": "^19.1.6",
     "@vitejs/plugin-react": "^4.6.0",
+    "oxfmt": "^0.81.0",
     "oxlint": "^0.15.0",
     "typescript": "~5.8.3",
     "vite": "^7.0.4"

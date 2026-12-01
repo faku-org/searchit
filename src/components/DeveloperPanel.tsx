@@ -12,7 +12,11 @@ import {
   Settings2,
 } from "lucide-react";
 import { motion } from "motion/react";
-import type { DeveloperStatsResponseBody, DiagnosticsResponseBody, FailedPhotoSummary } from "@searchit/shared";
+import type {
+  DeveloperStatsResponseBody,
+  DiagnosticsResponseBody,
+  FailedPhotoSummary,
+} from "@searchit/shared";
 import {
   getDeveloperStats,
   getDiagnostics,
@@ -31,12 +35,7 @@ import {
   type SidecarStatus,
   type SidecarStatuses,
 } from "../lib/tauri";
-import {
-  secondaryButton,
-  springTransition,
-  staggerContainer,
-  staggerItem,
-} from "../lib/theme";
+import { secondaryButton, springTransition, staggerContainer, staggerItem } from "../lib/theme";
 import { useToast } from "../lib/toast";
 
 const POLL_INTERVAL_MS = 5000;
@@ -298,9 +297,7 @@ export function DeveloperPanel({ onSelectPhoto }: DeveloperPanelProps) {
               onClick={() => void handleRestartInference()}
               className={secondaryButton}
             >
-              <RefreshCw
-                className={`h-3.5 w-3.5 ${isRestartingInference ? "animate-spin" : ""}`}
-              />
+              <RefreshCw className={`h-3.5 w-3.5 ${isRestartingInference ? "animate-spin" : ""}`} />
               {isRestartingInference ? t("developer.restarting") : t("developer.restartInference")}
             </button>
           </div>
@@ -373,12 +370,8 @@ export function DeveloperPanel({ onSelectPhoto }: DeveloperPanelProps) {
                       <ImageOff className="h-5 w-5" />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <p className="truncate text-sm font-medium text-mist-100">
-                        {photo.filename}
-                      </p>
-                      <p className="truncate text-xs text-rose-400">
-                        {photo.errorMessage ?? "--"}
-                      </p>
+                      <p className="truncate text-sm font-medium text-mist-100">{photo.filename}</p>
+                      <p className="truncate text-xs text-rose-400">{photo.errorMessage ?? "--"}</p>
                     </div>
                   </button>
                   <button

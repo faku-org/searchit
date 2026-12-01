@@ -72,9 +72,7 @@ export function RegionSelector({
     return { left: (containerWidth - width) / 2, top: 0, width, height };
   }
 
-  function getRelativePos(
-    event: React.MouseEvent,
-  ): { x: number; y: number } | null {
+  function getRelativePos(event: React.MouseEvent): { x: number; y: number } | null {
     const container = containerRef.current;
     const imageRect = getImageRect();
     if (!container || !imageRect) return null;
@@ -84,14 +82,8 @@ export function RegionSelector({
     const rawY = event.clientY - containerRect.top;
 
     return {
-      x: Math.min(
-        Math.max(rawX, imageRect.left),
-        imageRect.left + imageRect.width,
-      ),
-      y: Math.min(
-        Math.max(rawY, imageRect.top),
-        imageRect.top + imageRect.height,
-      ),
+      x: Math.min(Math.max(rawX, imageRect.left), imageRect.left + imageRect.width),
+      y: Math.min(Math.max(rawY, imageRect.top), imageRect.top + imageRect.height),
     };
   }
 
@@ -167,13 +159,7 @@ export function RegionSelector({
       onMouseMove={handleMouseMove}
       onMouseUp={handleMouseUp}
     >
-      <img
-        ref={imgRef}
-        src={src}
-        alt={alt}
-        draggable={false}
-        className={imageClassName}
-      />
+      <img ref={imgRef} src={src} alt={alt} draggable={false} className={imageClassName} />
 
       {displayRect && (
         <div

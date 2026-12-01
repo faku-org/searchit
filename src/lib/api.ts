@@ -25,10 +25,7 @@ import type {
 } from "@searchit/shared";
 import { getApiBaseUrl } from "./settings";
 
-async function apiFetch<T>(
-  path: string,
-  init?: RequestInit,
-): Promise<T> {
+async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
   const response = await fetch(`${getApiBaseUrl()}${path}`, init);
   if (!response.ok) {
     const body = await response.json().catch(() => null);
@@ -41,11 +38,7 @@ async function apiFetch<T>(
   return (await response.json()) as T;
 }
 
-function apiJsonRequest<T>(
-  method: string,
-  path: string,
-  body?: unknown,
-): Promise<T> {
+function apiJsonRequest<T>(method: string, path: string, body?: unknown): Promise<T> {
   return apiFetch<T>(path, {
     method,
     headers: { "Content-Type": "application/json" },
@@ -85,9 +78,7 @@ export function getEvents(): Promise<EventSummary[]> {
   return apiFetch<EventSummary[]>("/events");
 }
 
-export function createEvent(
-  body: CreateEventRequestBody,
-): Promise<CreateEventResponseBody> {
+export function createEvent(body: CreateEventRequestBody): Promise<CreateEventResponseBody> {
   return apiJsonRequest("POST", "/events", body);
 }
 
@@ -102,16 +93,11 @@ export function getLocations(): Promise<LocationSummary[]> {
   return apiFetch<LocationSummary[]>("/locations");
 }
 
-export function createLocation(
-  body: CreateLocationRequestBody,
-): Promise<LocationSummary> {
+export function createLocation(body: CreateLocationRequestBody): Promise<LocationSummary> {
   return apiJsonRequest("POST", "/locations", body);
 }
 
-export function setPhotoCustomId(
-  id: string,
-  customId: string | null,
-): Promise<PhotoDetail> {
+export function setPhotoCustomId(id: string, customId: string | null): Promise<PhotoDetail> {
   return apiJsonRequest("PATCH", `/photos/${id}`, { customId });
 }
 

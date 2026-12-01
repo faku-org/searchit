@@ -24,9 +24,7 @@ import { cosineSimilarity } from "../lib/vector";
 // startup, so by the time requests reach these routes it's safe to resolve
 // again here.
 const PREVIEW_DIR = path.resolve(process.env.SEARCHIT_PREVIEW_DIR ?? "");
-const FACE_THUMBNAIL_DIR = path.resolve(
-  process.env.SEARCHIT_FACE_THUMBNAIL_DIR ?? "",
-);
+const FACE_THUMBNAIL_DIR = path.resolve(process.env.SEARCHIT_FACE_THUMBNAIL_DIR ?? "");
 const TEMP_CROP_DIR = path.join(os.tmpdir(), "searchit-crops");
 const SIMILARITY_RESULT_LIMIT = 100;
 
@@ -54,30 +52,25 @@ async function rankBySimilarity(
     .where(ne(photos.id, excludePhotoId));
 
   return rows
-    .filter(
-      (row): row is typeof row & { embedding: number[] } =>
-        row.embedding !== null,
-    )
+    .filter((row): row is typeof row & { embedding: number[] } => row.embedding !== null)
     .sort(
       (a, b) =>
         cosineSimilarity(b.embedding, referenceEmbedding) -
         cosineSimilarity(a.embedding, referenceEmbedding),
     )
     .slice(0, limit)
-    .map(
-      (row): PhotoSummary => ({
-        id: row.id,
-        eventId: row.eventId,
-        filename: row.filename,
-        takenAt: row.takenAt ? row.takenAt.toISOString() : null,
-        gpsLat: row.gpsLat,
-        gpsLon: row.gpsLon,
-        status: row.status,
-        customId: row.customId,
-        width: row.width,
-        height: row.height,
-      }),
-    );
+    .map((row): PhotoSummary => ({
+      id: row.id,
+      eventId: row.eventId,
+      filename: row.filename,
+      takenAt: row.takenAt ? row.takenAt.toISOString() : null,
+      gpsLat: row.gpsLat,
+      gpsLon: row.gpsLon,
+      status: row.status,
+      customId: row.customId,
+      width: row.width,
+      height: row.height,
+    }));
 }
 
 async function loadPhotoDetail(id: string): Promise<PhotoDetail | null> {
@@ -192,9 +185,9 @@ export const photosRoutes = new Elysia({ prefix: "/photos" })
       // the row itself, so failures are surfaced via the returned detail
       // rather than a 500 -- this call is only awaited to know when it's
       // safe to read the fresh detail back.
-      await enqueue(() =>
-        reprocessPhoto(photo.id, PREVIEW_DIR, FACE_THUMBNAIL_DIR),
-      ).catch(() => {});
+      await enqueue(() => reprocessPhoto(photo.id, PREVIEW_DIR, FACE_THUMBNAIL_DIR)).catch(
+        () => {},
+      );
       return await loadPhotoDetail(photo.id);
     },
     { params: t.Object({ id: t.String() }) },
@@ -217,11 +210,7 @@ export const photosRoutes = new Elysia({ prefix: "/photos" })
         };
       }
 
-      const tempCropPath = await cropToTempFile(
-        photo.previewPath,
-        body.bbox,
-        TEMP_CROP_DIR,
-      );
+      const tempCropPath = await cropToTempFile(photo.previewPath, body.bbox, TEMP_CROP_DIR);
 
       try {
         if (body.action === "face") {
@@ -232,9 +221,7 @@ export const photosRoutes = new Elysia({ prefix: "/photos" })
             return { error: "No face detected in that selection" };
           }
 
-          const identityId = await resolveIdentityForEmbedding(
-            detected.embedding,
-          );
+          const identityId = await resolveIdentityForEmbedding(detected.embedding);
           const faceId = crypto.randomUUID();
           const thumbnailPath = await saveFaceThumbnail(
             photo.previewPath,
@@ -260,11 +247,7 @@ export const photosRoutes = new Elysia({ prefix: "/photos" })
         }
 
         const { embedding } = await embedImage(tempCropPath);
-        const results = await rankBySimilarity(
-          embedding,
-          photo.id,
-          SIMILARITY_RESULT_LIMIT,
-        );
+        const results = await rankBySimilarity(embedding, photo.id, SIMILARITY_RESULT_LIMIT);
 
         const response: SelectRegionResponseBody = {
           action: "similar",
@@ -300,10 +283,7 @@ export const photosRoutes = new Elysia({ prefix: "/photos" })
       .from(photos)
       .leftJoin(imageEmbeddings, eq(imageEmbeddings.photoId, photos.id))
       .where(
-        and(
-          eq(photos.status, "processed"),
-          or(isNull(imageEmbeddings.id), isNull(photos.takenAt)),
-        ),
+        and(eq(photos.status, "processed"), or(isNull(imageEmbeddings.id), isNull(photos.takenAt))),
       );
 
     const reprocessable = candidates.filter(
@@ -315,11 +295,11 @@ export const photosRoutes = new Elysia({ prefix: "/photos" })
     // share the same bounded concurrency as live ingest and manual reprocess,
     // instead of a separate unbounded loop racing the inference sidecar.
     for (const candidate of reprocessable) {
-      enqueue(() =>
-        reprocessPhoto(candidate.id, PREVIEW_DIR, FACE_THUMBNAIL_DIR),
-      ).catch((error: unknown) => {
-        console.error(`[backfill] failed for photo ${candidate.id}:`, error);
-      });
+      enqueue(() => reprocessPhoto(candidate.id, PREVIEW_DIR, FACE_THUMBNAIL_DIR)).catch(
+        (error: unknown) => {
+          console.error(`[backfill] failed for photo ${candidate.id}:`, error);
+        },
+      );
     }
 
     return { queued: reprocessable.length };

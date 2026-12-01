@@ -30,9 +30,7 @@ export function IdentifyByPhotoModal({
   const [filePreviewUrl, setFilePreviewUrl] = useState<string | null>(null);
   const [isMatching, setIsMatching] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [candidates, setCandidates] = useState<FaceMatchCandidate[] | null>(
-    null,
-  );
+  const [candidates, setCandidates] = useState<FaceMatchCandidate[] | null>(null);
 
   async function handleFileSelected(file: File) {
     setFilePreviewUrl(URL.createObjectURL(file));
@@ -90,11 +88,7 @@ export function IdentifyByPhotoModal({
 
         <div className="flex items-center gap-3">
           {filePreviewUrl && (
-            <img
-              src={filePreviewUrl}
-              alt=""
-              className="h-16 w-16 rounded-xl object-cover"
-            />
+            <img src={filePreviewUrl} alt="" className="h-16 w-16 rounded-xl object-cover" />
           )}
           <button
             type="button"
@@ -161,10 +155,7 @@ function CandidateRow({
   const [name, setName] = useState(candidate.displayName ?? "");
   // Matches the pgvector cosine-distance convention (`1 - similarity`) used
   // server-side, so this maps back to a 0-100 similarity for display.
-  const matchPercent = Math.max(
-    0,
-    Math.min(100, Math.round((1 - candidate.distance) * 100)),
-  );
+  const matchPercent = Math.max(0, Math.min(100, Math.round((1 - candidate.distance) * 100)));
 
   return (
     <motion.li

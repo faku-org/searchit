@@ -1,11 +1,5 @@
 import type { ReactNode } from "react";
-import {
-  createContext,
-  useContext,
-  useEffect,
-  useMemo,
-  useState,
-} from "react";
+import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import type { PhotoStatus } from "@searchit/shared";
 
 export type Locale = "en" | "es";
@@ -43,8 +37,7 @@ const en = {
   "identify.viewPhotos": "View photos",
   "backfill.queuedOne": "Queued {count} older photo for reprocessing.",
   "backfill.queuedOther": "Queued {count} older photos for reprocessing.",
-  "backfill.nothing":
-    "Nothing to backfill -- every photo already has current data.",
+  "backfill.nothing": "Nothing to backfill -- every photo already has current data.",
   "map.tagHint": "Click the map to place the new location",
   "newEvent.title": "New event",
   "newEvent.name": "Name",
@@ -67,7 +60,8 @@ const en = {
   "events.applying": "Applying…",
   "events.updated": "Event updated.",
   "events.reprocessQueuedOne": "Mode updated -- reprocessing {count} photo with the new weights.",
-  "events.reprocessQueuedOther": "Mode updated -- reprocessing {count} photos with the new weights.",
+  "events.reprocessQueuedOther":
+    "Mode updated -- reprocessing {count} photos with the new weights.",
   "importPhotos.title": "Import photos",
   "importPhotos.body":
     'Event "{eventName}" created. Drop photos into this folder and they\'ll be indexed automatically:',
@@ -123,10 +117,12 @@ const en = {
   "settings.capabilities": "Optional features",
   "settings.faceRecognition": "Face recognition (identity matching)",
   "settings.visualSearch": "Visual & text search",
-  "settings.capabilitiesHint": "Turning a feature back on only applies to new photos. To fill it in for existing ones, use \"Reprocess\" on those photos.",
+  "settings.capabilitiesHint":
+    'Turning a feature back on only applies to new photos. To fill it in for existing ones, use "Reprocess" on those photos.',
   "settings.ocrQuality": "Scene text OCR",
   "settings.highQualityOcr": "High-quality OCR (better bib/plate numbers)",
-  "settings.highQualityOcrHint": "Only takes effect on hardware with a capable GPU (8GB+ VRAM) or Apple Silicon (16GB+ unified memory) -- otherwise the fast tier keeps running. Downloads a one-time ~6.8GB model on the first photo processed after enabling.",
+  "settings.highQualityOcrHint":
+    "Only takes effect on hardware with a capable GPU (8GB+ VRAM) or Apple Silicon (16GB+ unified memory) -- otherwise the fast tier keeps running. Downloads a one-time ~6.8GB model on the first photo processed after enabling.",
   "settings.language": "Language",
   "settings.server": "Server address",
   "settings.watchDir": "Watch folder",
@@ -211,7 +207,8 @@ const en = {
   "developer.ocrActiveCuda": "Using DeepSeek-OCR-2 (GPU)",
   "developer.ocrActiveMps": "Using DeepSeek-OCR-2 (Apple Silicon)",
   "developer.ocrNativeCapable": "Using fast OS-native tier (high-quality OCR not enabled)",
-  "developer.ocrNativeIncapable": "Using fast OS-native tier (hardware doesn't meet the high-quality OCR requirements)",
+  "developer.ocrNativeIncapable":
+    "Using fast OS-native tier (hardware doesn't meet the high-quality OCR requirements)",
   "developer.diagnostics": "Diagnostics",
   "developer.serverProcess": "Server process",
   "developer.inferenceProcess": "Inference process",
@@ -264,14 +261,14 @@ const es: Record<TranslationKey, string> = {
   "identify.chooseFile": "Elegir foto",
   "identify.anotherFile": "Probar con otra foto",
   "identify.matching": "Buscando coincidencias…",
-  "identify.noFace": "No se detectó ninguna cara en esa foto. Probá con una toma más clara y de frente.",
+  "identify.noFace":
+    "No se detectó ninguna cara en esa foto. Probá con una toma más clara y de frente.",
   "identify.noCandidates": "Todavía no se encontraron coincidencias.",
   "identify.matchPercent": "{percent}% de coincidencia",
   "identify.viewPhotos": "Ver fotos",
   "backfill.queuedOne": "Se encoló {count} foto antigua para reprocesar.",
   "backfill.queuedOther": "Se encolaron {count} fotos antiguas para reprocesar.",
-  "backfill.nothing":
-    "Nada para reprocesar -- todas las fotos ya tienen datos actualizados.",
+  "backfill.nothing": "Nada para reprocesar -- todas las fotos ya tienen datos actualizados.",
   "map.tagHint": "Hacé clic en el mapa para ubicar el nuevo lugar",
   "newEvent.title": "Nuevo evento",
   "newEvent.name": "Nombre",
@@ -293,8 +290,10 @@ const es: Record<TranslationKey, string> = {
   "events.applyMode": "Aplicar modo",
   "events.applying": "Aplicando…",
   "events.updated": "Evento actualizado.",
-  "events.reprocessQueuedOne": "Modo actualizado -- reprocesando {count} foto con los nuevos pesos.",
-  "events.reprocessQueuedOther": "Modo actualizado -- reprocesando {count} fotos con los nuevos pesos.",
+  "events.reprocessQueuedOne":
+    "Modo actualizado -- reprocesando {count} foto con los nuevos pesos.",
+  "events.reprocessQueuedOther":
+    "Modo actualizado -- reprocesando {count} fotos con los nuevos pesos.",
   "importPhotos.title": "Importar fotos",
   "importPhotos.body":
     'Se creó el evento "{eventName}". Colocá las fotos en esta carpeta y se indexarán automáticamente:',
@@ -350,10 +349,12 @@ const es: Record<TranslationKey, string> = {
   "settings.capabilities": "Funciones opcionales",
   "settings.faceRecognition": "Reconocimiento facial (identificación de personas)",
   "settings.visualSearch": "Búsqueda visual y por texto",
-  "settings.capabilitiesHint": "Volver a activar una función solo aplica a fotos nuevas. Para completarla en fotos existentes, usá \"Reprocesar\" en esas fotos.",
+  "settings.capabilitiesHint":
+    'Volver a activar una función solo aplica a fotos nuevas. Para completarla en fotos existentes, usá "Reprocesar" en esas fotos.',
   "settings.ocrQuality": "OCR de texto en escena",
   "settings.highQualityOcr": "OCR de alta calidad (mejores números de dorsal/patente)",
-  "settings.highQualityOcrHint": "Solo tiene efecto en hardware con GPU capaz (8GB+ VRAM) o Apple Silicon (16GB+ de memoria unificada) -- si no, sigue usando el tier rápido. Descarga un modelo de ~6.8GB (una sola vez) en la primera foto procesada después de activarlo.",
+  "settings.highQualityOcrHint":
+    "Solo tiene efecto en hardware con GPU capaz (8GB+ VRAM) o Apple Silicon (16GB+ de memoria unificada) -- si no, sigue usando el tier rápido. Descarga un modelo de ~6.8GB (una sola vez) en la primera foto procesada después de activarlo.",
   "settings.language": "Idioma",
   "settings.server": "Dirección del servidor",
   "settings.watchDir": "Carpeta vigilada",
@@ -438,7 +439,8 @@ const es: Record<TranslationKey, string> = {
   "developer.ocrActiveCuda": "Usando DeepSeek-OCR-2 (GPU)",
   "developer.ocrActiveMps": "Usando DeepSeek-OCR-2 (Apple Silicon)",
   "developer.ocrNativeCapable": "Usando el tier nativo rápido (OCR de alta calidad no activado)",
-  "developer.ocrNativeIncapable": "Usando el tier nativo rápido (el hardware no cumple los requisitos de OCR de alta calidad)",
+  "developer.ocrNativeIncapable":
+    "Usando el tier nativo rápido (el hardware no cumple los requisitos de OCR de alta calidad)",
   "developer.diagnostics": "Diagnóstico",
   "developer.serverProcess": "Proceso del servidor",
   "developer.inferenceProcess": "Proceso de inferencia",
@@ -481,10 +483,7 @@ function detectLocale(): Locale {
   return navigator.language.toLowerCase().startsWith("es") ? "es" : "en";
 }
 
-export type TranslateFn = (
-  key: TranslationKey,
-  vars?: Record<string, string | number>,
-) => string;
+export type TranslateFn = (key: TranslationKey, vars?: Record<string, string | number>) => string;
 
 interface I18nContextValue {
   locale: Locale;
@@ -527,10 +526,7 @@ export function statusLabel(t: TranslateFn, status: PhotoStatus): string {
   return t(statusKeys[status]);
 }
 
-function interpolate(
-  template: string,
-  vars?: Record<string, string | number>,
-): string {
+function interpolate(template: string, vars?: Record<string, string | number>): string {
   if (!vars) return template;
   return template.replace(/\{(\w+)\}/g, (match, key: string) =>
     key in vars ? String(vars[key]) : match,

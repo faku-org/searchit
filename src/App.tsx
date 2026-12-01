@@ -81,13 +81,7 @@ type Tab = "home" | "photos" | "people" | "map" | "events" | "developer";
 
 const TABS: {
   key: Tab;
-  labelKey:
-    | "nav.home"
-    | "nav.photos"
-    | "nav.people"
-    | "nav.map"
-    | "nav.events"
-    | "nav.developer";
+  labelKey: "nav.home" | "nav.photos" | "nav.people" | "nav.map" | "nav.events" | "nav.developer";
   icon: typeof Images;
 }[] = [
   { key: "home", labelKey: "nav.home", icon: House },
@@ -117,16 +111,13 @@ function App() {
   const [watchDir, setWatchDir] = useState<string | null>(null);
   const [faceRecognitionEnabled, setFaceRecognitionEnabled] = useState(true);
   const [visualSearchEnabled, setVisualSearchEnabled] = useState(true);
-  const [pendingLocation, setPendingLocation] =
-    useState<PendingLocation | null>(null);
+  const [pendingLocation, setPendingLocation] = useState<PendingLocation | null>(null);
 
   const [identities, setIdentities] = useState<IdentitySummary[]>([]);
-  const [selectedIdentity, setSelectedIdentity] =
-    useState<IdentitySummary | null>(null);
+  const [selectedIdentity, setSelectedIdentity] = useState<IdentitySummary | null>(null);
   const [identityPhotos, setIdentityPhotos] = useState<PhotoSummary[]>([]);
 
-  const [similarityQuery, setSimilarityQuery] =
-    useState<SimilarityQuery | null>(null);
+  const [similarityQuery, setSimilarityQuery] = useState<SimilarityQuery | null>(null);
 
   const [isBackendUrlResolved, setIsBackendUrlResolved] = useState(false);
 
@@ -300,10 +291,7 @@ function App() {
     }
   }
 
-  async function handleRenameIdentity(
-    id: string,
-    displayName: string | null,
-  ) {
+  async function handleRenameIdentity(id: string, displayName: string | null) {
     try {
       await renameIdentity(id, displayName);
       refreshIdentities();
@@ -339,9 +327,7 @@ function App() {
     return result;
   }
 
-  async function handleCreateLocation(
-    body: Parameters<typeof createLocation>[0],
-  ) {
+  async function handleCreateLocation(body: Parameters<typeof createLocation>[0]) {
     await createLocation(body);
     refreshLocations();
   }
@@ -440,17 +426,11 @@ function App() {
               }
             >
               <MapPinPlus className="h-3.5 w-3.5" />
-              {isTaggingLocation
-                ? t("header.tagLocationActive")
-                : t("header.tagLocation")}
+              {isTaggingLocation ? t("header.tagLocationActive") : t("header.tagLocation")}
             </button>
           )}
           {tab === "people" && faceRecognitionEnabled && (
-            <button
-              type="button"
-              onClick={() => setShowIdentifyModal(true)}
-              className={pill}
-            >
+            <button type="button" onClick={() => setShowIdentifyModal(true)} className={pill}>
               <ScanFace className="h-3.5 w-3.5" />
               {t("people.identifyByPhoto")}
             </button>
@@ -463,11 +443,7 @@ function App() {
             <RefreshCw className="h-3.5 w-3.5" />
             {t("header.backfill")}
           </button>
-          <button
-            type="button"
-            onClick={() => setShowSettingsModal(true)}
-            className={pill}
-          >
+          <button type="button" onClick={() => setShowSettingsModal(true)} className={pill}>
             <SettingsIcon className="h-3.5 w-3.5" />
             {t("header.settings")}
           </button>
@@ -477,9 +453,7 @@ function App() {
       {watchDir && (
         <p className="flex items-center gap-2 truncate border-b border-navy-900 px-4 py-1.5 text-xs text-mist-500">
           <FolderOpen className="h-3.5 w-3.5 shrink-0" />
-          <span className="truncate">
-            {t("header.watchDir", { path: watchDir })}
-          </span>
+          <span className="truncate">{t("header.watchDir", { path: watchDir })}</span>
         </p>
       )}
 
@@ -521,10 +495,7 @@ function App() {
               isLoading={isLoading}
               visualSearchEnabled={visualSearchEnabled}
             />
-            <ResultsGrid
-              photos={photos}
-              onSelect={(photo) => setSelectedPhotoId(photo.id)}
-            />
+            <ResultsGrid photos={photos} onSelect={(photo) => setSelectedPhotoId(photo.id)} />
           </>
         ))}
 
@@ -552,9 +523,7 @@ function App() {
           <PeopleGrid
             identities={identities}
             onSelect={(identity) => void openIdentity(identity)}
-            onRename={(id, displayName) =>
-              void handleRenameIdentity(id, displayName)
-            }
+            onRename={(id, displayName) => void handleRenameIdentity(id, displayName)}
           />
         ))}
 
@@ -587,10 +556,7 @@ function App() {
         )}
 
         {showNewEventModal && (
-          <NewEventModal
-            onClose={() => setShowNewEventModal(false)}
-            onCreate={handleCreateEvent}
-          />
+          <NewEventModal onClose={() => setShowNewEventModal(false)} onCreate={handleCreateEvent} />
         )}
 
         {importPrompt && (
@@ -608,9 +574,7 @@ function App() {
               setShowIdentifyModal(false);
               void openIdentity(identity);
             }}
-            onRename={(id, displayName) =>
-              void handleRenameIdentity(id, displayName)
-            }
+            onRename={(id, displayName) => void handleRenameIdentity(id, displayName)}
           />
         )}
 

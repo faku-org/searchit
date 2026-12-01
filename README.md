@@ -23,14 +23,14 @@ The app is fully self-contained: it ships as three processes — a React client,
 
 ## Tech stack
 
-| Layer | Technology |
-|-------|------------|
-| Desktop shell | Tauri v2 (Rust) |
-| Frontend | React 19, TypeScript, Vite, Tailwind CSS v4, motion |
-| API server | Bun, Elysia, Drizzle ORM, PGlite (pgvector) |
-| Inference | Python, FastAPI, ONNX Runtime (insightface, CLIP, RapidOCR / Apple Vision) |
-| Map | Leaflet |
-| Icons / fonts | lucide-react, IBM Plex Sans / Serif (self-hosted) |
+| Layer         | Technology                                                                 |
+| ------------- | -------------------------------------------------------------------------- |
+| Desktop shell | Tauri v2 (Rust)                                                            |
+| Frontend      | React 19, TypeScript, Vite, Tailwind CSS v4, motion                        |
+| API server    | Bun, Elysia, Drizzle ORM, PGlite (pgvector)                                |
+| Inference     | Python, FastAPI, ONNX Runtime (insightface, CLIP, RapidOCR / Apple Vision) |
+| Map           | Leaflet                                                                    |
+| Icons / fonts | lucide-react, IBM Plex Sans / Serif (self-hosted)                          |
 
 ## Getting started
 

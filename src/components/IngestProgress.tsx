@@ -34,8 +34,7 @@ export function IngestProgress() {
   const inFlight = stats.pending + stats.active + stats.queued;
   if (inFlight === 0) return null;
 
-  const percent =
-    stats.total > 0 ? Math.round((stats.processed / stats.total) * 100) : 0;
+  const percent = stats.total > 0 ? Math.round((stats.processed / stats.total) * 100) : 0;
 
   return (
     <div className="flex flex-col gap-1.5 rounded-2xl border border-navy-800 bg-navy-900 p-3 text-xs">
@@ -47,12 +46,8 @@ export function IngestProgress() {
           })}
         </span>
         <span className="flex shrink-0 gap-2">
-          {stats.pending > 0 && (
-            <span>{t("progress.pending", { count: stats.pending })}</span>
-          )}
-          {stats.active > 0 && (
-            <span>{t("progress.active", { count: stats.active })}</span>
-          )}
+          {stats.pending > 0 && <span>{t("progress.pending", { count: stats.pending })}</span>}
+          {stats.active > 0 && <span>{t("progress.active", { count: stats.active })}</span>}
         </span>
       </div>
       <div className="h-1.5 w-full overflow-hidden rounded-full bg-navy-800">

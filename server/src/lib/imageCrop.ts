@@ -22,10 +22,7 @@ export async function cropToTempFile(
   const width = Math.max(1, Math.min(bbox.width, imageWidth - left));
   const height = Math.max(1, Math.min(bbox.height, imageHeight - top));
 
-  await image
-    .extract({ left, top, width, height })
-    .jpeg({ quality: 90 })
-    .toFile(tempPath);
+  await image.extract({ left, top, width, height }).jpeg({ quality: 90 }).toFile(tempPath);
 
   return tempPath;
 }

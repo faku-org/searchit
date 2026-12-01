@@ -14,12 +14,7 @@ interface HomeViewProps {
 }
 
 /** Landing screen: a smart search box, an "all photos" shortcut, and event cards to switch between. */
-export function HomeView({
-  events,
-  onSearch,
-  onAllPhotos,
-  onSelectEvent,
-}: HomeViewProps) {
+export function HomeView({ events, onSearch, onAllPhotos, onSelectEvent }: HomeViewProps) {
   const { t } = useTranslation();
   const [query, setQuery] = useState("");
 
@@ -85,12 +80,9 @@ export function HomeView({
                   {event.name}
                 </span>
                 <span className="text-xs text-mist-500">
-                  {t(
-                    event.photoCount === 1
-                      ? "home.photoCountOne"
-                      : "home.photoCountOther",
-                    { count: event.photoCount },
-                  )}
+                  {t(event.photoCount === 1 ? "home.photoCountOne" : "home.photoCountOther", {
+                    count: event.photoCount,
+                  })}
                 </span>
               </motion.button>
             ))}

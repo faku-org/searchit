@@ -74,10 +74,10 @@ if (isWindows) {
   // shared `onnxruntime/` package directory, silently leaving the sidecar on
   // CPU. Force-reinstalling the directml wheel last overwrites those files
   // so it's what actually gets imported as `onnxruntime` at runtime.
-  run(
-    ["uv", "pip", "install", "--reinstall", "--no-deps", "onnxruntime-directml"],
-    { cwd: inferenceDir, env: uvSyncEnv },
-  );
+  run(["uv", "pip", "install", "--reinstall", "--no-deps", "onnxruntime-directml"], {
+    cwd: inferenceDir,
+    env: uvSyncEnv,
+  });
 }
 run(["uv", "pip", "install", "--python", buildVenvDir, "pyinstaller"], {
   cwd: inferenceDir,
@@ -101,7 +101,9 @@ if (!findMeanshape.success) {
 }
 const meanshapePath = findMeanshape.stdout.toString().trim();
 if (!meanshapePath) {
-  console.error("insightface meanshape_68.pkl path is empty — is insightface installed in the build venv?");
+  console.error(
+    "insightface meanshape_68.pkl path is empty — is insightface installed in the build venv?",
+  );
   process.exit(1);
 }
 const addDataSep = isWindows ? ";" : ":";

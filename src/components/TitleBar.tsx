@@ -33,34 +33,20 @@ export function TitleBar() {
       data-tauri-drag-region
       className="flex h-8 shrink-0 select-none items-center justify-between bg-navy-950"
     >
-      <span
-        data-tauri-drag-region
-        className="pl-3 font-sans text-xs font-medium text-mist-300"
-      >
+      <span data-tauri-drag-region className="pl-3 font-sans text-xs font-medium text-mist-300">
         SearchIt
       </span>
       <div className="flex h-full">
-        <TitleBarButton
-          label={t("titlebar.minimize")}
-          onClick={() => void appWindow.minimize()}
-        >
+        <TitleBarButton label={t("titlebar.minimize")} onClick={() => void appWindow.minimize()}>
           <Minus className="h-3.5 w-3.5" />
         </TitleBarButton>
         <TitleBarButton
           label={isMaximized ? t("titlebar.restore") : t("titlebar.maximize")}
           onClick={() => void appWindow.toggleMaximize()}
         >
-          {isMaximized ? (
-            <Copy className="h-3 w-3" />
-          ) : (
-            <Square className="h-3 w-3" />
-          )}
+          {isMaximized ? <Copy className="h-3 w-3" /> : <Square className="h-3 w-3" />}
         </TitleBarButton>
-        <TitleBarButton
-          label={t("titlebar.close")}
-          onClick={() => void appWindow.close()}
-          danger
-        >
+        <TitleBarButton label={t("titlebar.close")} onClick={() => void appWindow.close()} danger>
           <X className="h-3.5 w-3.5" />
         </TitleBarButton>
       </div>

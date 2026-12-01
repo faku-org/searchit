@@ -21,11 +21,9 @@ export function resolveEventWeights(event: {
 }): EventWeights {
   if (event.category === "custom") {
     return {
-      ocrMinConfidence:
-        event.customOcrMinConfidence ?? CATEGORY_PRESETS.general.ocrMinConfidence,
+      ocrMinConfidence: event.customOcrMinConfidence ?? CATEGORY_PRESETS.general.ocrMinConfidence,
       faceMatchMaxDistance:
-        event.customFaceMatchMaxDistance ??
-        CATEGORY_PRESETS.general.faceMatchMaxDistance,
+        event.customFaceMatchMaxDistance ?? CATEGORY_PRESETS.general.faceMatchMaxDistance,
     };
   }
   return CATEGORY_PRESETS[event.category];

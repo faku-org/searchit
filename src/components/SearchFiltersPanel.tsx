@@ -42,10 +42,7 @@ export function SearchFiltersPanel({
 }: SearchFiltersPanelProps) {
   const { t } = useTranslation();
 
-  function update<K extends keyof SearchFilters>(
-    key: K,
-    value: SearchFilters[K],
-  ) {
+  function update<K extends keyof SearchFilters>(key: K, value: SearchFilters[K]) {
     onChange({ ...filters, [key]: value });
   }
 
@@ -61,9 +58,7 @@ export function SearchFiltersPanel({
         <input
           type="text"
           value={filters.customId ?? ""}
-          onChange={(event) =>
-            update("customId", event.target.value || undefined)
-          }
+          onChange={(event) => update("customId", event.target.value || undefined)}
           placeholder={t("photoDetail.idPlaceholder")}
           className={`${bareInputClass} w-24`}
         />
@@ -72,9 +67,7 @@ export function SearchFiltersPanel({
       <SelectField icon={CalendarDays} label={t("filters.event")}>
         <select
           value={filters.eventId ?? ""}
-          onChange={(event) =>
-            update("eventId", event.target.value || undefined)
-          }
+          onChange={(event) => update("eventId", event.target.value || undefined)}
           className={`${bareInputClass} w-32 appearance-none pr-4`}
         >
           <option value="" className="bg-navy-800">
@@ -109,9 +102,7 @@ export function SearchFiltersPanel({
       <SelectField icon={MapPin} label={t("filters.location")}>
         <select
           value={filters.locationId ?? ""}
-          onChange={(event) =>
-            update("locationId", event.target.value || undefined)
-          }
+          onChange={(event) => update("locationId", event.target.value || undefined)}
           className={`${bareInputClass} w-32 appearance-none pr-4`}
         >
           <option value="" className="bg-navy-800">
@@ -132,10 +123,7 @@ export function SearchFiltersPanel({
           min="0"
           value={filters.radiusKm ?? ""}
           onChange={(event) =>
-            update(
-              "radiusKm",
-              event.target.value ? Number(event.target.value) : undefined,
-            )
+            update("radiusKm", event.target.value ? Number(event.target.value) : undefined)
           }
           className={`${bareInputClass} w-16`}
         />
@@ -146,9 +134,7 @@ export function SearchFiltersPanel({
           <input
             type="text"
             value={filters.visualQuery ?? ""}
-            onChange={(event) =>
-              update("visualQuery", event.target.value || undefined)
-            }
+            onChange={(event) => update("visualQuery", event.target.value || undefined)}
             placeholder={t("filters.describePlaceholder")}
             className={`${bareInputClass} w-40`}
           />
@@ -159,9 +145,7 @@ export function SearchFiltersPanel({
         <input
           type="text"
           value={filters.sceneText ?? ""}
-          onChange={(event) =>
-            update("sceneText", event.target.value || undefined)
-          }
+          onChange={(event) => update("sceneText", event.target.value || undefined)}
           placeholder={t("filters.sceneTextPlaceholder")}
           className={`${bareInputClass} w-40`}
         />

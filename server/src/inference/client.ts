@@ -21,9 +21,7 @@ async function postJson<T>(path: string, body: unknown): Promise<T> {
   });
 
   if (!response.ok) {
-    throw new Error(
-      `Inference service returned ${response.status}: ${await response.text()}`,
-    );
+    throw new Error(`Inference service returned ${response.status}: ${await response.text()}`);
   }
 
   return (await response.json()) as T;
@@ -33,15 +31,11 @@ function postImagePath<T>(path: string, imagePath: string): Promise<T> {
   return postJson<T>(path, { imagePath });
 }
 
-export function detectFaces(
-  imagePath: string,
-): Promise<DetectFacesResponseBody> {
+export function detectFaces(imagePath: string): Promise<DetectFacesResponseBody> {
   return postImagePath<DetectFacesResponseBody>("/detect-faces", imagePath);
 }
 
-export function embedImage(
-  imagePath: string,
-): Promise<EmbedImageResponseBody> {
+export function embedImage(imagePath: string): Promise<EmbedImageResponseBody> {
   return postImagePath<EmbedImageResponseBody>("/embed-image", imagePath);
 }
 
@@ -92,9 +86,7 @@ export async function getOcrStatus(): Promise<OcrStatus> {
     };
     return {
       ocrActiveBackend: body.ocrActiveBackend ?? null,
-      ocrHardwareCapable: Boolean(
-        body.ocrCapability?.cuda || body.ocrCapability?.mps,
-      ),
+      ocrHardwareCapable: Boolean(body.ocrCapability?.cuda || body.ocrCapability?.mps),
       ocrModelLoaded: body.ocrModelLoaded ?? false,
     };
   } catch {

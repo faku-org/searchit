@@ -52,9 +52,7 @@ export function ImportPhotosModal({ eventName, folderPath, onClose }: ImportPhot
           </button>
         </div>
 
-        <p className="text-sm text-mist-300">
-          {t("importPhotos.body", { eventName })}
-        </p>
+        <p className="text-sm text-mist-300">{t("importPhotos.body", { eventName })}</p>
 
         <p className="break-all rounded-xl border border-navy-700 bg-navy-800 px-3 py-2 text-xs text-mist-100">
           {folderPath}

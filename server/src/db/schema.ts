@@ -18,16 +18,10 @@ export const locations = pgTable("locations", {
   name: text("name").notNull().unique(),
   lat: doublePrecision("lat").notNull(),
   lon: doublePrecision("lon").notNull(),
-  createdAt: timestamp("created_at", { withTimezone: true })
-    .notNull()
-    .defaultNow(),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
-export const photoStatusEnum = pgEnum("photo_status", [
-  "pending",
-  "processed",
-  "failed",
-]);
+export const photoStatusEnum = pgEnum("photo_status", ["pending", "processed", "failed"]);
 
 export interface Bbox {
   x: number;
@@ -51,9 +45,7 @@ export const events = pgTable("events", {
   category: eventCategoryEnum("category").notNull().default("general"),
   customOcrMinConfidence: real("custom_ocr_min_confidence"),
   customFaceMatchMaxDistance: real("custom_face_match_max_distance"),
-  createdAt: timestamp("created_at", { withTimezone: true })
-    .notNull()
-    .defaultNow(),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
 export const photos = pgTable(
@@ -87,9 +79,7 @@ export const photos = pgTable(
     // number) -- not unique, since several photos of the same person/id are
     // expected, same as bib numbers were.
     customId: text("custom_id"),
-    createdAt: timestamp("created_at", { withTimezone: true })
-      .notNull()
-      .defaultNow(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (table) => [
     index("photos_event_id_idx").on(table.eventId),
@@ -109,9 +99,7 @@ export const photos = pgTable(
 export const identities = pgTable("identities", {
   id: uuid("id").primaryKey().defaultRandom(),
   displayName: text("display_name"),
-  createdAt: timestamp("created_at", { withTimezone: true })
-    .notNull()
-    .defaultNow(),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
 export const faceEmbeddings = pgTable(
@@ -128,9 +116,7 @@ export const faceEmbeddings = pgTable(
     bbox: jsonb("bbox").$type<Bbox>(),
     confidence: real("confidence").notNull(),
     embedding: vector("embedding", { dimensions: 512 }),
-    createdAt: timestamp("created_at", { withTimezone: true })
-      .notNull()
-      .defaultNow(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (table) => [
     index("face_embeddings_photo_id_idx").on(table.photoId),
@@ -145,9 +131,7 @@ export const imageEmbeddings = pgTable("image_embeddings", {
     .references(() => photos.id, { onDelete: "cascade" })
     .unique(),
   embedding: vector("embedding", { dimensions: 512 }),
-  createdAt: timestamp("created_at", { withTimezone: true })
-    .notNull()
-    .defaultNow(),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
 export const eventsRelations = relations(events, ({ many }) => ({
