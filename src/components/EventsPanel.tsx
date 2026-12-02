@@ -21,7 +21,10 @@ import { WeightSlider } from "./WeightSlider";
 
 const CATEGORY_LABEL_KEYS: Record<
   EventCategory,
-  "newEvent.categorySports" | "newEvent.categoryVacation" | "newEvent.categoryGeneral" | "newEvent.categoryCustom"
+  | "newEvent.categorySports"
+  | "newEvent.categoryVacation"
+  | "newEvent.categoryGeneral"
+  | "newEvent.categoryCustom"
 > = {
   sports: "newEvent.categorySports",
   vacation: "newEvent.categoryVacation",
@@ -118,9 +121,7 @@ export function EventsPanel({ events, onUpdate }: EventsPanelProps) {
               </div>
               <button
                 type="button"
-                onClick={() =>
-                  editingId === event.id ? setEditingId(null) : startEdit(event)
-                }
+                onClick={() => (editingId === event.id ? setEditingId(null) : startEdit(event))}
                 className={secondaryButton}
               >
                 {editingId === event.id ? t("common.cancel") : t("events.editMode")}

@@ -60,7 +60,11 @@ function usesExternalPostgres() {
 // we start, keeps that from compounding across runs.
 function killTree(proc) {
   if (process.platform === "win32") {
-    Bun.spawnSync({ cmd: ["taskkill", "/PID", String(proc.pid), "/T", "/F"], stdout: "ignore", stderr: "ignore" });
+    Bun.spawnSync({
+      cmd: ["taskkill", "/PID", String(proc.pid), "/T", "/F"],
+      stdout: "ignore",
+      stderr: "ignore",
+    });
   } else {
     proc.kill();
   }
@@ -68,7 +72,10 @@ function killTree(proc) {
 
 function killPortIfOccupied(port, label) {
   if (process.platform !== "win32") return;
-  const netstat = Bun.spawnSync({ cmd: ["cmd", "/c", `netstat -ano | findstr :${port}`], stdout: "pipe" });
+  const netstat = Bun.spawnSync({
+    cmd: ["cmd", "/c", `netstat -ano | findstr :${port}`],
+    stdout: "pipe",
+  });
   const pids = new Set();
   for (const line of netstat.stdout.toString().split("\n")) {
     const trimmed = line.trim();
@@ -77,7 +84,10 @@ function killPortIfOccupied(port, label) {
     if (pid && pid !== "0") pids.add(pid);
   }
   for (const pid of pids) {
-    log(label, `port ${port} was still held by stale PID ${pid} (leftover from a previous run) -- killing it.`);
+    log(
+      label,
+      `port ${port} was still held by stale PID ${pid} (leftover from a previous run) -- killing it.`,
+    );
     Bun.spawnSync({ cmd: ["taskkill", "/PID", pid, "/F"], stdout: "ignore", stderr: "ignore" });
   }
 }

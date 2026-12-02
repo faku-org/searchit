@@ -33,7 +33,9 @@ function detectVramGB(): number | null {
     }
 
     const output = result.stdout.toString();
-    const matches = [...output.matchAll(/HardwareInformation\.qwMemorySize\s+REG_QWORD\s+(0x[0-9a-fA-F]+)/g)];
+    const matches = [
+      ...output.matchAll(/HardwareInformation\.qwMemorySize\s+REG_QWORD\s+(0x[0-9a-fA-F]+)/g),
+    ];
     if (matches.length === 0) {
       return null;
     }

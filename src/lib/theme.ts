@@ -22,8 +22,7 @@ export const inputClass =
 
 export const fieldLabel = "text-[11px] font-medium text-mist-500";
 
-export const card =
-  "overflow-hidden rounded-2xl border border-navy-800 bg-navy-900";
+export const card = "overflow-hidden rounded-2xl border border-navy-800 bg-navy-900";
 
 export const modalBackdrop =
   "fixed inset-0 z-20 flex items-center justify-center bg-navy-950/70 p-6 backdrop-blur-sm";

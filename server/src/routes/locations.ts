@@ -6,10 +6,7 @@ import { locations } from "../db/schema";
 
 export const locationsRoutes = new Elysia({ prefix: "/locations" })
   .get("/", async (): Promise<LocationSummary[]> => {
-    const rows = await db
-      .select()
-      .from(locations)
-      .orderBy(desc(locations.createdAt));
+    const rows = await db.select().from(locations).orderBy(desc(locations.createdAt));
 
     return rows.map((row) => ({
       id: row.id,

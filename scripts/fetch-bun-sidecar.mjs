@@ -17,9 +17,9 @@ const rootDir = dirname(dirname(fileURLToPath(import.meta.url)));
 const binariesDir = join(rootDir, "src-tauri", "binaries");
 
 const targetTriple = (
-  Bun.spawnSync({ cmd: ["rustc", "-vV"] }).stdout.toString().match(
-    /host: (\S+)/,
-  ) ?? []
+  Bun.spawnSync({ cmd: ["rustc", "-vV"] })
+    .stdout.toString()
+    .match(/host: (\S+)/) ?? []
 )[1];
 if (!targetTriple) {
   throw new Error("Could not determine host target triple from `rustc -vV`");

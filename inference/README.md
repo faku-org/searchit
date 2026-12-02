@@ -41,7 +41,7 @@ uv pip install --reinstall --no-deps onnxruntime-directml
 The second line matters: `insightface` hard-depends on plain `onnxruntime`
 regardless of extras, and it shares its import path with
 `onnxruntime-directml`, so `uv sync --extra directml` alone ends up with
-*both* wheels installed side by side -- whichever wins the shared
+_both_ wheels installed side by side -- whichever wins the shared
 `onnxruntime/` directory on disk decides what actually runs, silently, with
 no error. Force-reinstalling DirectML last makes it win. Confirm via
 `GET /health`'s `providers` field rather than assuming.
@@ -72,7 +72,7 @@ client's Settings (face recognition, visual/text search) -- see
 `server/src/ingest/pipeline.ts`. When off, this service's `/detect-faces` or
 `/embed-image` endpoint is simply never called, so insightface/CLIP never
 download or load on that machine. There's no macOS-native swap for either:
-Apple's Vision framework has no public face-*recognition* embedding API
+Apple's Vision framework has no public face-_recognition_ embedding API
 (only detection), and its `VNGenerateImageFeaturePrintRequest` has no text
 encoder, so it can't replace CLIP's `embed_text()` (the free-text photo
 search feature).
@@ -93,7 +93,7 @@ before relying on it.
 tier, based on `OCR_TIER` (env var, default `auto`):
 
 - `auto` (default): uses DeepSeek-OCR-2 only when `OCR_MODEL_PATH` is set
-  *and* the detected hardware looks comfortably capable of running it --
+  _and_ the detected hardware looks comfortably capable of running it --
   `hardware.py`'s `cuda_capable()` (an NVIDIA GPU with >=8GB VRAM, via
   `nvidia-smi`) or `mps_capable()` (an Apple Silicon Mac with >=16GB unified
   memory, via `sysctl hw.memsize`). Otherwise falls back to `ocr_native.py`,

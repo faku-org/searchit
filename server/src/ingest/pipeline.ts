@@ -78,10 +78,7 @@ export async function runInferencePipeline(
           embedding: face.embedding,
         });
       } catch (faceError) {
-        console.error(
-          `[pipeline] face pipeline failed for a face in photo ${photoId}:`,
-          faceError,
-        );
+        console.error(`[pipeline] face pipeline failed for a face in photo ${photoId}:`, faceError);
       }
     }
   }
@@ -93,10 +90,7 @@ export async function runInferencePipeline(
       const { embedding } = await embedImage(previewPath);
       await db.insert(imageEmbeddings).values({ photoId, embedding });
     } catch (embedError) {
-      console.error(
-        `[pipeline] image embedding failed for photo ${photoId}:`,
-        embedError,
-      );
+      console.error(`[pipeline] image embedding failed for photo ${photoId}:`, embedError);
     }
   }
 
@@ -112,9 +106,6 @@ export async function runInferencePipeline(
       await unlink(ocrSourcePath).catch(() => {});
     }
   } catch (sceneTextError) {
-    console.error(
-      `[pipeline] scene text OCR failed for photo ${photoId}:`,
-      sceneTextError,
-    );
+    console.error(`[pipeline] scene text OCR failed for photo ${photoId}:`, sceneTextError);
   }
 }

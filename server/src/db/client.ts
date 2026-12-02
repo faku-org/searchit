@@ -50,9 +50,7 @@ function createPgliteBackend() {
   };
 }
 
-const backend = connectionString
-  ? createPostgresBackend(connectionString)
-  : createPgliteBackend();
+const backend = connectionString ? createPostgresBackend(connectionString) : createPgliteBackend();
 
 export const db = backend.db;
 export const runMigrations = backend.migrate;

@@ -38,13 +38,7 @@ function locationIcon(): L.DivIcon {
   });
 }
 
-export function MapView({
-  photos,
-  locations,
-  onSelectPhoto,
-  isTagging,
-  onMapClick,
-}: MapViewProps) {
+export function MapView({ photos, locations, onSelectPhoto, isTagging, onMapClick }: MapViewProps) {
   const { t } = useTranslation();
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<L.Map | null>(null);
@@ -60,20 +54,13 @@ export function MapView({
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return;
 
-    const map = L.map(containerRef.current).setView(
-      DEFAULT_CENTER,
-      DEFAULT_ZOOM,
-    );
+    const map = L.map(containerRef.current).setView(DEFAULT_CENTER, DEFAULT_ZOOM);
     // Dark basemap to match the app's theme (no API key required, unlike
     // Google Maps' dark style).
-    L.tileLayer(
-      "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
-      {
-        attribution:
-          "&copy; OpenStreetMap contributors &copy; CARTO",
-        maxZoom: 19,
-      },
-    ).addTo(map);
+    L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
+      attribution: "&copy; OpenStreetMap contributors &copy; CARTO",
+      maxZoom: 19,
+    }).addTo(map);
     map.on("click", (event: L.LeafletMouseEvent) => {
       if (!isTaggingRef.current) return;
       onMapClickRef.current(event.latlng.lat, event.latlng.lng);

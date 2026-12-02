@@ -51,10 +51,7 @@ delete serverPkg.scripts;
 // Installed for real below; omitted here so `bun install` doesn't try (and
 // fail) to resolve it as a package on its own.
 delete serverPkg.dependencies["@searchit/shared"];
-writeFileSync(
-  join(serverStage, "package.json"),
-  `${JSON.stringify(serverPkg, null, 2)}\n`,
-);
+writeFileSync(join(serverStage, "package.json"), `${JSON.stringify(serverPkg, null, 2)}\n`);
 
 console.log("Installing production dependencies in the staged copy...");
 const install = Bun.spawnSync({

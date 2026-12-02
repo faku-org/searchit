@@ -34,11 +34,7 @@ const pendingFiles = new Set<string>();
  * Recursive fs.watch is supported on Windows and macOS, which covers the target
  * hardware for this project; it is not guaranteed on Linux.
  */
-export function startWatcher(
-  watchDir: string,
-  previewDir: string,
-  faceThumbnailDir: string,
-): void {
+export function startWatcher(watchDir: string, previewDir: string, faceThumbnailDir: string): void {
   watch(watchDir, { recursive: true }, (_eventType, filename) => {
     if (!filename) return;
     const fullPath = path.join(watchDir, filename.toString());
@@ -49,11 +45,7 @@ export function startWatcher(
   void scanExisting(watchDir, previewDir, faceThumbnailDir);
 }
 
-async function scanExisting(
-  watchDir: string,
-  previewDir: string,
-  faceThumbnailDir: string,
-) {
+async function scanExisting(watchDir: string, previewDir: string, faceThumbnailDir: string) {
   const files = await walkDir(watchDir);
   for (const fullPath of files) {
     if (!SUPPORTED_EXTENSIONS.has(path.extname(fullPath).toLowerCase())) continue;
@@ -90,9 +82,7 @@ function queueFile(
         // Bounded by INGEST_CONCURRENCY (queue.ts) so a large batch drop
         // doesn't flood the single inference sidecar with dozens of
         // concurrent requests.
-        return enqueue(() =>
-          ingestFile(fullPath, watchDir, previewDir, faceThumbnailDir),
-        );
+        return enqueue(() => ingestFile(fullPath, watchDir, previewDir, faceThumbnailDir));
       }
     })
     .catch((error: unknown) => {
@@ -131,8 +121,7 @@ async function ingestFile(
   if (existing) return;
 
   const relativeDir = path.dirname(path.relative(watchDir, fullPath));
-  const eventSlug =
-    relativeDir === "." ? "unsorted" : relativeDir.split(path.sep)[0]!;
+  const eventSlug = relativeDir === "." ? "unsorted" : relativeDir.split(path.sep)[0]!;
   const event = await ensureEvent(eventSlug);
 
   const exif = await readExif(fullPath);
@@ -168,10 +157,7 @@ async function ensureEvent(slug: string) {
   if (existing) return existing;
 
   try {
-    const [created] = await db
-      .insert(events)
-      .values({ name: slug, slug })
-      .returning();
+    const [created] = await db.insert(events).values({ name: slug, slug }).returning();
     if (!created) throw new Error(`Failed to create event for slug ${slug}`);
     return created;
   } catch {

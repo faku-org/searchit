@@ -1,13 +1,5 @@
 import { useEffect, useState } from "react";
-import {
-  AlertTriangle,
-  Camera,
-  FolderOpen,
-  MapPin,
-  RotateCw,
-  ScanText,
-  X,
-} from "lucide-react";
+import { AlertTriangle, Camera, FolderOpen, MapPin, RotateCw, ScanText, X } from "lucide-react";
 import { motion } from "motion/react";
 import type {
   BoundingBox,
@@ -72,9 +64,7 @@ export function PhotoDetailPanel({
   function loadDetail() {
     getPhotoDetail(photoId)
       .then(setDetail)
-      .catch((err: unknown) =>
-        setError(err instanceof Error ? err.message : String(err)),
-      );
+      .catch((err: unknown) => setError(err instanceof Error ? err.message : String(err)));
   }
 
   useEffect(() => {
@@ -132,14 +122,10 @@ export function PhotoDetailPanel({
     }
   }
 
-  const isPortrait =
-    detail?.width && detail?.height ? detail.height > detail.width : false;
+  const isPortrait = detail?.width && detail?.height ? detail.height > detail.width : false;
 
   const nearestLocation =
-    detail?.gpsLat !== undefined &&
-    detail?.gpsLat !== null &&
-    detail?.gpsLon !== null &&
-    detail
+    detail?.gpsLat !== undefined && detail?.gpsLat !== null && detail?.gpsLon !== null && detail
       ? findNearestLocation(detail.gpsLat, detail.gpsLon, locations, NEAREST_LOCATION_MAX_KM)
       : null;
 
@@ -295,7 +281,10 @@ export function PhotoDetailPanel({
                   <p className="text-sm text-mist-100">
                     {detail.cameraModel ?? t("common.unknown")}
                     {detail.width && detail.height && (
-                      <span className="text-mist-500"> · {detail.width}×{detail.height}</span>
+                      <span className="text-mist-500">
+                        {" "}
+                        · {detail.width}×{detail.height}
+                      </span>
                     )}
                   </p>
                 </div>

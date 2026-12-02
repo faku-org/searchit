@@ -35,9 +35,7 @@ function groupByLocalDate(
 
   for (const photo of photos) {
     const date = photo.takenAt ? new Date(photo.takenAt) : null;
-    const key = date
-      ? `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`
-      : "unknown";
+    const key = date ? `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}` : "unknown";
 
     let bucket = buckets.get(key);
     if (!bucket) {

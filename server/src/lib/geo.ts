@@ -23,11 +23,7 @@ export interface BoundingBox {
 }
 
 /** Cheap pre-filter box for an indexed range query; refine with haversineDistanceKm. */
-export function boundingBox(
-  lat: number,
-  lon: number,
-  radiusKm: number,
-): BoundingBox {
+export function boundingBox(lat: number, lon: number, radiusKm: number): BoundingBox {
   const latDelta = radiusKm / KM_PER_DEGREE_LAT;
   const cos = Math.cos(toRad(lat));
   const lonDelta = radiusKm / (KM_PER_DEGREE_LAT * (cos === 0 ? 1 : cos));

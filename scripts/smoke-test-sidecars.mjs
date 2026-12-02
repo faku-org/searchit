@@ -78,11 +78,7 @@ function cosineSimilarity(a, b) {
 const targetTriple = getTargetTriple();
 const bunServerBin = join(binariesDir, `bun-server-${targetTriple}${exeSuffix}`);
 const serverEntry = join(stagingRoot, "server", "src", "index.ts");
-const inferenceBin = join(
-  stagingRoot,
-  "searchit-inference",
-  `searchit-inference${exeSuffix}`,
-);
+const inferenceBin = join(stagingRoot, "searchit-inference", `searchit-inference${exeSuffix}`);
 
 const tmpRoot = mkdtempSync(join(tmpdir(), "searchit-smoke-"));
 const serverPort = await findFreePort();

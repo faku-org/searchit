@@ -17,14 +17,11 @@ import { reprocessPhoto } from "../ingest/reprocess";
 // as FACE_THUMBNAIL_DIR in routes/photos.ts -- index.ts already validated
 // these are set at boot.
 const PREVIEW_DIR = path.resolve(process.env.SEARCHIT_PREVIEW_DIR ?? "");
-const FACE_THUMBNAIL_DIR = path.resolve(
-  process.env.SEARCHIT_FACE_THUMBNAIL_DIR ?? "",
-);
+const FACE_THUMBNAIL_DIR = path.resolve(process.env.SEARCHIT_FACE_THUMBNAIL_DIR ?? "");
 const SERVER_PORT = Number(process.env.PORT ?? 3001);
 const INFERENCE_PORT = (() => {
   try {
-    const port = new URL(process.env.INFERENCE_URL ?? "http://localhost:8000")
-      .port;
+    const port = new URL(process.env.INFERENCE_URL ?? "http://localhost:8000").port;
     return port ? Number(port) : null;
   } catch {
     return null;
@@ -46,15 +43,12 @@ export const developerRoutes = new Elysia({ prefix: "/developer" })
   .get("/stats", async (): Promise<DeveloperStatsResponseBody> => {
     const tenMinutesAgo = new Date(Date.now() - TEN_MINUTES_MS);
 
-    const [processedCount, recentlyIndexedCount, failedCount, inferenceOk] =
-      await Promise.all([
-        countPhotos(eq(photos.status, "processed")),
-        countPhotos(
-          and(eq(photos.status, "processed"), gte(photos.processedAt, tenMinutesAgo)),
-        ),
-        countPhotos(eq(photos.status, "failed")),
-        checkInferenceHealth(),
-      ]);
+    const [processedCount, recentlyIndexedCount, failedCount, inferenceOk] = await Promise.all([
+      countPhotos(eq(photos.status, "processed")),
+      countPhotos(and(eq(photos.status, "processed"), gte(photos.processedAt, tenMinutesAgo))),
+      countPhotos(eq(photos.status, "failed")),
+      checkInferenceHealth(),
+    ]);
 
     const { active, waiting } = getQueueStats();
 
@@ -99,9 +93,9 @@ export const developerRoutes = new Elysia({ prefix: "/developer" })
       // reprocessPhoto already records the outcome (processed/failed) on the
       // row itself, so a thrown error here just means "still failed" -- the
       // caller re-reads status below rather than needing the exception.
-      await enqueue(() =>
-        reprocessPhoto(photo.id, PREVIEW_DIR, FACE_THUMBNAIL_DIR),
-      ).catch(() => {});
+      await enqueue(() => reprocessPhoto(photo.id, PREVIEW_DIR, FACE_THUMBNAIL_DIR)).catch(
+        () => {},
+      );
 
       const updated = await db.query.photos.findFirst({
         where: (row, { eq: eqRow }) => eqRow(row.id, params.id),
@@ -112,15 +106,10 @@ export const developerRoutes = new Elysia({ prefix: "/developer" })
     { params: t.Object({ id: t.String() }) },
   )
   .post("/failed-photos/retry-all", async (): Promise<RetryAllPhotosResponseBody> => {
-    const rows = await db
-      .select({ id: photos.id })
-      .from(photos)
-      .where(eq(photos.status, "failed"));
+    const rows = await db.select({ id: photos.id }).from(photos).where(eq(photos.status, "failed"));
 
     const results = await Promise.allSettled(
-      rows.map((photo) =>
-        enqueue(() => reprocessPhoto(photo.id, PREVIEW_DIR, FACE_THUMBNAIL_DIR)),
-      ),
+      rows.map((photo) => enqueue(() => reprocessPhoto(photo.id, PREVIEW_DIR, FACE_THUMBNAIL_DIR))),
     );
     const succeeded = results.filter((result) => result.status === "fulfilled").length;
 

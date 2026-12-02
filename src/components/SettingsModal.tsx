@@ -46,9 +46,7 @@ export function SettingsModal({ onClose, onSettingsChanged }: SettingsModalProps
   const [apiBaseUrlInput, setApiBaseUrlInput] = useState(getApiBaseUrl());
   const [isBusy, setIsBusy] = useState(false);
   const [isChangingFolder, setIsChangingFolder] = useState(false);
-  const [availableUpdate, setAvailableUpdate] = useState<UpdateInfo | null>(
-    null,
-  );
+  const [availableUpdate, setAvailableUpdate] = useState<UpdateInfo | null>(null);
   const [isCheckingUpdate, setIsCheckingUpdate] = useState(false);
   const [isInstallingUpdate, setIsInstallingUpdate] = useState(false);
 
@@ -262,9 +260,7 @@ export function SettingsModal({ onClose, onSettingsChanged }: SettingsModalProps
               type="checkbox"
               checked={settings?.faceRecognitionEnabled ?? false}
               disabled={isBusy}
-              onChange={(event) =>
-                void handleFaceRecognitionChange(event.target.checked)
-              }
+              onChange={(event) => void handleFaceRecognitionChange(event.target.checked)}
             />
             {t("settings.faceRecognition")}
           </label>
@@ -273,9 +269,7 @@ export function SettingsModal({ onClose, onSettingsChanged }: SettingsModalProps
               type="checkbox"
               checked={settings?.visualSearchEnabled ?? false}
               disabled={isBusy}
-              onChange={(event) =>
-                void handleVisualSearchChange(event.target.checked)
-              }
+              onChange={(event) => void handleVisualSearchChange(event.target.checked)}
             />
             {t("settings.visualSearch")}
           </label>
@@ -289,9 +283,7 @@ export function SettingsModal({ onClose, onSettingsChanged }: SettingsModalProps
               type="checkbox"
               checked={settings?.highQualityOcrEnabled ?? false}
               disabled={isBusy}
-              onChange={(event) =>
-                void handleHighQualityOcrChange(event.target.checked)
-              }
+              onChange={(event) => void handleHighQualityOcrChange(event.target.checked)}
             />
             {t("settings.highQualityOcr")}
           </label>
@@ -321,9 +313,7 @@ export function SettingsModal({ onClose, onSettingsChanged }: SettingsModalProps
                   onClick={() => void handleInstallUpdate()}
                   className={primaryButton}
                 >
-                  {isInstallingUpdate
-                    ? t("update.installing")
-                    : t("update.install")}
+                  {isInstallingUpdate ? t("update.installing") : t("update.install")}
                 </button>
               </>
             )}

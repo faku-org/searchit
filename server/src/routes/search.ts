@@ -64,9 +64,7 @@ export const searchRoutes = new Elysia().get(
     // match a bib/ID, OCR'd scene text, or filename literally, and fall back
     // to CLIP visual similarity for photos that are relevant to a descriptive
     // query without literally containing it anywhere.
-    const smartQueryEmbedding = query.q
-      ? (await embedText(query.q)).embedding
-      : null;
+    const smartQueryEmbedding = query.q ? (await embedText(query.q)).embedding : null;
 
     const rows = await db
       .select({
@@ -95,12 +93,8 @@ export const searchRoutes = new Elysia().get(
         (row) =>
           row.gpsLat !== null &&
           row.gpsLon !== null &&
-          haversineDistanceKm(
-            geoOrigin!.lat,
-            geoOrigin!.lon,
-            row.gpsLat,
-            row.gpsLon,
-          ) <= query.radiusKm!,
+          haversineDistanceKm(geoOrigin!.lat, geoOrigin!.lon, row.gpsLat, row.gpsLon) <=
+            query.radiusKm!,
       );
     }
 
@@ -116,10 +110,7 @@ export const searchRoutes = new Elysia().get(
 
       const semanticMatches = smartQueryEmbedding
         ? results
-            .filter(
-              (row) =>
-                !literalMatchIds.has(row.id) && row.imageEmbedding !== null,
-            )
+            .filter((row) => !literalMatchIds.has(row.id) && row.imageEmbedding !== null)
             .map((row) => ({
               row,
               score: cosineSimilarity(row.imageEmbedding!, smartQueryEmbedding),
@@ -130,9 +121,7 @@ export const searchRoutes = new Elysia().get(
         : [];
 
       results = [
-        ...literalMatches.sort(
-          (a, b) => (b.takenAt?.getTime() ?? 0) - (a.takenAt?.getTime() ?? 0),
-        ),
+        ...literalMatches.sort((a, b) => (b.takenAt?.getTime() ?? 0) - (a.takenAt?.getTime() ?? 0)),
         ...semanticMatches,
       ];
     } else if (visualQueryEmbedding) {
@@ -150,25 +139,21 @@ export const searchRoutes = new Elysia().get(
       // newly-arrived photos should surface immediately regardless of
       // whether their taken-at metadata is missing, wrong, or just older
       // than photos ingested earlier from a different source.
-      results = [...results].sort(
-        (a, b) => b.createdAt.getTime() - a.createdAt.getTime(),
-      );
+      results = [...results].sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
     }
 
-    return results.slice(0, RESULT_LIMIT).map(
-      (row): PhotoSummary => ({
-        id: row.id,
-        eventId: row.eventId,
-        filename: row.filename,
-        takenAt: row.takenAt ? row.takenAt.toISOString() : null,
-        gpsLat: row.gpsLat,
-        gpsLon: row.gpsLon,
-        status: row.status,
-        customId: row.customId,
-        width: row.width,
-        height: row.height,
-      }),
-    );
+    return results.slice(0, RESULT_LIMIT).map((row): PhotoSummary => ({
+      id: row.id,
+      eventId: row.eventId,
+      filename: row.filename,
+      takenAt: row.takenAt ? row.takenAt.toISOString() : null,
+      gpsLat: row.gpsLat,
+      gpsLon: row.gpsLon,
+      status: row.status,
+      customId: row.customId,
+      width: row.width,
+      height: row.height,
+    }));
   },
   {
     query: t.Object({

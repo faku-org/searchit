@@ -3,16 +3,7 @@ import { mkdir } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
 
-const RAW_EXTENSIONS = new Set([
-  ".cr2",
-  ".cr3",
-  ".nef",
-  ".arw",
-  ".dng",
-  ".raf",
-  ".orf",
-  ".rw2",
-]);
+const RAW_EXTENSIONS = new Set([".cr2", ".cr3", ".nef", ".arw", ".dng", ".raf", ".orf", ".rw2"]);
 
 const PREVIEW_MAX_DIMENSION = 2048;
 // OCR needs far more pixels per character than the face/CLIP pipeline or the
@@ -78,10 +69,7 @@ export async function generatePreview(
  * that's plenty for the photo grid/detail panel is often too small to
  * resolve a bib number shot from a few meters away.
  */
-export async function generateOcrSourceImage(
-  sourcePath: string,
-  tempDir: string,
-): Promise<string> {
+export async function generateOcrSourceImage(sourcePath: string, tempDir: string): Promise<string> {
   await mkdir(tempDir, { recursive: true });
   const tempPath = path.join(tempDir, `${crypto.randomUUID()}.jpg`);
 

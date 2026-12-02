@@ -189,7 +189,7 @@ that machine). The client hides the People tab and the visual-search/
 face-linking controls accordingly (`App.tsx`'s `faceRecognitionEnabled`/
 `visualSearchEnabled` state, sourced from both the server's `/config` and
 the Tauri settings response). There's no macOS-native replacement for
-either: Apple's Vision framework has no public face-*recognition* embedding
+either: Apple's Vision framework has no public face-_recognition_ embedding
 API (only detection), and its `VNGenerateImageFeaturePrintRequest` has no
 text encoder, so it can't power the free-text search CLIP's `embed_text()`
 does. OCR is the one capability that's already fully native on macOS/Windows
@@ -219,7 +219,7 @@ launch:
 - **Server sidecar**: registered as a Tauri `externalBin` ("bun-server", a
   copy of the Bun runtime staged by `scripts/fetch-bun-sidecar.mjs`), run
   against a self-contained copy of `server/` staged by
-  `scripts/bundle-server.mjs` and shipped as a Tauri *resource* (not compiled
+  `scripts/bundle-server.mjs` and shipped as a Tauri _resource_ (not compiled
   into the sidecar binary itself — `sharp`'s native addon and PGlite's
   pgvector extension both resolve real filesystem paths at runtime that don't
   survive `bun build --compile`'s single-file embedding).

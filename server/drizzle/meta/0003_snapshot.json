@@ -53,12 +53,8 @@
           "name": "bib_detections_photo_id_photos_id_fk",
           "tableFrom": "bib_detections",
           "tableTo": "photos",
-          "columnsFrom": [
-            "photo_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["photo_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -113,9 +109,7 @@
         "events_slug_unique": {
           "name": "events_slug_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "slug"
-          ]
+          "columns": ["slug"]
         }
       },
       "policies": {},
@@ -214,12 +208,8 @@
           "name": "face_embeddings_photo_id_photos_id_fk",
           "tableFrom": "face_embeddings",
           "tableTo": "photos",
-          "columnsFrom": [
-            "photo_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["photo_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -227,12 +217,8 @@
           "name": "face_embeddings_identity_id_identities_id_fk",
           "tableFrom": "face_embeddings",
           "tableTo": "identities",
-          "columnsFrom": [
-            "identity_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["identity_id"],
+          "columnsTo": ["id"],
           "onDelete": "set null",
           "onUpdate": "no action"
         }
@@ -313,12 +299,8 @@
           "name": "image_embeddings_photo_id_photos_id_fk",
           "tableFrom": "image_embeddings",
           "tableTo": "photos",
-          "columnsFrom": [
-            "photo_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["photo_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -328,9 +310,7 @@
         "image_embeddings_photo_id_unique": {
           "name": "image_embeddings_photo_id_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "photo_id"
-          ]
+          "columns": ["photo_id"]
         }
       },
       "policies": {},
@@ -381,9 +361,7 @@
         "locations_name_unique": {
           "name": "locations_name_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "name"
-          ]
+          "columns": ["name"]
         }
       },
       "policies": {},
@@ -583,12 +561,8 @@
           "name": "photos_event_id_events_id_fk",
           "tableFrom": "photos",
           "tableTo": "events",
-          "columnsFrom": [
-            "event_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["event_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -598,9 +572,7 @@
         "photos_original_path_unique": {
           "name": "photos_original_path_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "original_path"
-          ]
+          "columns": ["original_path"]
         }
       },
       "policies": {},
@@ -612,11 +584,7 @@
     "public.photo_status": {
       "name": "photo_status",
       "schema": "public",
-      "values": [
-        "pending",
-        "processed",
-        "failed"
-      ]
+      "values": ["pending", "processed", "failed"]
     }
   },
   "schemas": {},
